@@ -7,7 +7,7 @@ Everything on this page is **planned**, not done. Items are ordered so that each
 - [ ] Wiring diagram and driver circuit for D5 (LEDs) and D6 (pump), plus how the aerator is powered.
 - [ ] Publish CAD files (tank frame, peristaltic pump, sampling chamber), as promised in [P1] Step 5.
 - [ ] Record the microscope model and settings.
-- [ ] Confirm whether `app.yaml` needs `bricks: - arduino:web_ui` ([software.md](software.md#open-question-appyaml-bricks)).
+- [ ] Confirm on hardware that the dashboard loads with `bricks: - arduino:web_ui` already declared in `app.yaml` ([software.md](software.md#appyaml-bricks)).
 - [ ] Fix the cycle-timing message (about 25 s, not 20 s), or make the timing start-to-start.
 
 ## 2. Measure and log

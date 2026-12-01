@@ -6,7 +6,7 @@ AlgaeSense is an **Arduino App Lab** app for the **Arduino UNO Q**. The app has 
 
 | File | Runs on | Purpose |
 |---|---|---|
-| `app.yaml` | App Lab | App name (`AlgaeSense`), description, icon 🌱. No `bricks:` entry (see below). |
+| `app.yaml` | App Lab | App name (`AlgaeSense`), description, icon 🌱, and `bricks: - arduino:web_ui`. |
 | `python/main.py` | Linux (Debian, QRB2210) | Entry point. Starts the camera and web UI, runs the pump timer thread, calls `App.run()` |
 | `sketch/sketch.ino` | MCU (STM32U585, Zephyr) | Pump and LED outputs, Bridge functions, pump timeout |
 | `sketch/sketch.yaml` | App Lab build | Profile `default`, platform `arduino:zephyr`, no extra libraries listed |
@@ -43,16 +43,16 @@ Note: the start banner says "Pump cycle: 5 sec ON every 20 sec". The code actual
 
 See [Install and run](../README.md#install-and-run) in the README. In short: run the app from App Lab, then open `http://<board-ip>:7000/`. Port 7000 is the WebUI default [A3].
 
-### Open question: `app.yaml` bricks
+### `app.yaml` bricks
 
-Arduino's camera-stream example declares the WebUI brick in its `app.yaml` [A4]:
+`app.yaml` declares the WebUI brick, following Arduino's camera-stream example [A4]:
 
 ```yaml
 bricks:
   - arduino:web_ui
 ```
 
-This repo's `app.yaml` has no `bricks:` entry. Nobody has checked on hardware whether this stops the dashboard from loading. If you test it, please report what you find in an issue. Changes to `app.yaml` should come as a separate, tested pull request.
+This declaration was added on 1 Dec 2026 so the manifest matches the official example. It has **not** been re-tested on hardware in that pass. If the dashboard does not load at `http://<board-ip>:7000/`, check the brick in App Lab and open an issue.
 
 ## Console output
 
@@ -71,5 +71,6 @@ No data is written to disk; there is no logging yet.
 | 2026-09-13 | `d48128b` | `main.py` simplified to camera stream + timed pump |
 | 2026-09-13 | `9585071` | `assets/index.html` dashboard added |
 | 2026-09-13 | `78c2541` | Sketch: non-blocking pump timer, `pump_running`, `stop_sample`; D9 aerator removed |
+| 2026-12-01 | this repo | Canonical copy at `bhuvanmakes/AlgaeSense`; `app.yaml` declares `arduino:web_ui`; license MIT |
 
 To see an old version: `git show ecbac5b:python/main.py`.

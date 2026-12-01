@@ -50,6 +50,14 @@ Where something is not documented, this journal says so instead of filling the g
 
 Growth rates, biomass concentration, harvest quantities, sensor logs, run duration, contamination events.
 
+### 2026-12-01 — canonical repo on bhuvanmakes
+
+| Date (IST) | Event | Evidence |
+|---|---|---|
+| 2026-12-01 | Canonical copy created as a **private** repository at `bhuvanmakes/AlgaeSense`. `docs/repo-overhaul` was fast-forwarded onto `main` (documentation only; app code still `78c2541`). Relicensed to MIT. `app.yaml` declares the WebUI brick (not re-tested on hardware this day). | this commit; the new repository |
+
+The older `bhuvanbagwe/Project-AlgaeSense` URL was already private. Public write-ups (Instructables, Hackster) still pointed at it and were **not** edited in this step.
+
 ---
 
 ## Phase 3: 1,000 L IBC proposal

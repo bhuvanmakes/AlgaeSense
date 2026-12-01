@@ -42,7 +42,7 @@ History: the first firmware (2026-08-25, commit `6d0451c`) also had **D9 = aerat
 
 ## Driving loads safely
 
-The UNO Q's GPIO pins cannot power motors or LED arrays directly. Photos in [P1] show a red driver/relay board next to the pump. Its type is _not documented_.
+The UNO Q's GPIO pins cannot power motors or LED arrays directly. Photos in [P1] show a red driver/relay board next to the pump, without naming its type. The later Hackster write-up (19 Oct 2026) lists an **L298N motor driver** and a **USB PD extender hub**. A pin-accurate wiring diagram is still _not in this repository_.
 
 If you build your own:
 

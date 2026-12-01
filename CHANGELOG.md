@@ -15,9 +15,19 @@ All notable changes to this project are documented here. The format is based on 
 - `README.md` rewritten: current status, demonstrated vs planned, pin map, install/run steps, safety notes, links and license note.
 - `assets/index.html`: wording only. The dashboard no longer claims that OpenCV analysis, contour detection, measurements or diagnostics are running; image analysis is marked as planned.
 
+## 2026-12-01
+
+Canonical repository moved to [`bhuvanmakes/AlgaeSense`](https://github.com/bhuvanmakes/AlgaeSense). The `docs/repo-overhaul` documentation (honest README, docs, contributing files) was merged into `main`. The application code is unchanged from `78c2541` (live USB microscope stream and timed sampling pump).
+
+### Changed
+
+- Relicensed the repository from LGPL-2.1 to MIT.
+- `app.yaml` now declares `bricks: - arduino:web_ui`, matching Arduino's camera-stream example. **Not re-tested on hardware in this pass.**
+- README, CONTRIBUTING, hardware and software docs: new clone URL, issue links, Hackster L298N / USB PD hub note, and a clear statement of what the public write-ups claim versus what the code does.
+
 ### Not changed
 
-- `python/main.py`, `sketch/`, `app.yaml`, pin assignments, control logic, `LICENSE`.
+- `python/main.py`, `sketch/sketch.ino`, pin assignments and control logic.
 
 ## 2026-09-13
 

@@ -17,8 +17,8 @@ Thanks for your interest. AlgaeSense is a small maker project. Contributions of 
 3. Fork the repository and clone your fork:
 
    ```bash
-   git clone https://github.com/<your-username>/Project-AlgaeSense.git
-   cd Project-AlgaeSense
+   git clone https://github.com/<your-username>/AlgaeSense.git
+   cd AlgaeSense
    git checkout -b docs/short-description   # or fix/..., feat/..., hw/...
    ```
 
@@ -69,7 +69,7 @@ Thanks for your interest. AlgaeSense is a small maker project. Contributions of 
 ## Good first contributions
 
 - Wiring diagram for the current pin map (D5 LEDs, D6 pump) with a suitable driver stage.
-- Test whether the dashboard needs `bricks: - arduino:web_ui` in `app.yaml`, and report the result.
+- Confirm on an Arduino UNO Q that the dashboard loads with `bricks: - arduino:web_ui` already declared in `app.yaml`, and report the result.
 - Make the pump-cycle log message match the real timing (about 25 s per cycle).
 - Add timestamped CSV logging of pump cycles in `python/main.py`.
 - Turn the 2026-08-25 density heuristic into an optional, documented function with sample images.
@@ -81,4 +81,4 @@ Use the issue templates: **Bug report**, **Feature request**, **Hardware build r
 
 ## License
 
-By contributing, you agree that your contributions are licensed under the repository's [LGPL-2.1](LICENSE). A separate license for documentation, CAD and hardware files has not been decided yet. If you contribute CAD files, say so in your PR so the maintainer can confirm the license.
+By contributing, you agree that your contributions are licensed under the repository's [MIT License](LICENSE). If you contribute CAD or other hardware files, say so in your PR.

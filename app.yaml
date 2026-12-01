@@ -1,3 +1,5 @@
 name: AlgaeSense
-description: Autonomous algae monitoring and growth controller
+description: USB microscope stream and timed sampling pump for a Spirulina culture, on an Arduino UNO Q
 icon: 🌱
+bricks:
+  - arduino:web_ui

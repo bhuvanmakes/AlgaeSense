@@ -4,6 +4,8 @@
 
 AlgaeSense is a maker project for monitoring and controlling an algae culture. It pumps small samples into a viewing chamber, shows them under a USB microscope, and drives pumps and lights from the Arduino UNO Q. The aim is a system that grows and harvests algae with as little manual work as possible.
 
+This is the canonical repository, under [bhuvanmakes/AlgaeSense](https://github.com/bhuvanmakes/AlgaeSense). It replaces the retired `bhuvanbagwe/Project-AlgaeSense` URL. The working application code is the 13 Sep 2026 camera-stream and pump-cycle app (`78c2541`). Honest documentation from the `docs/repo-overhaul` branch is merged into `main`.
+
 The project is at an early stage. Some parts are working, some exist only in older code or in the Instructables write-up, and some are only planned. This README keeps those separate. See [What is demonstrated vs planned](#what-is-demonstrated-vs-planned).
 
 > **Food safety:** AlgaeSense has **not** been validated for producing food. Contamination detection, food-safety testing and hygienic harvesting are **unresolved**. Do not eat biomass grown with this system unless it has been properly tested. See [Safety notes](#safety-notes).
@@ -100,7 +102,7 @@ Project-AlgaeSense/
 ├── docs/               # Architecture, hardware, software, microscopy, experiments, roadmap
 │   └── ibc-1000l/      # 1,000 L IBC proposal (not built) and draft BOM
 ├── CONTRIBUTING.md  CHANGELOG.md  JOURNAL.md
-└── LICENSE             # LGPL-2.1
+└── LICENSE             # MIT
 ```
 
 The root layout is the standard Arduino App Lab app structure. Please do not move these files.
@@ -114,8 +116,9 @@ The root layout is the standard Arduino App Lab app structure. Please do not mov
 - DIY 3D-printed peristaltic pump driven by a BO gear motor, with a 3D-printed sampling chamber that has an acrylic viewing slit
 - 12 V DC aquarium-style aerator
 - 4 × 5 V 1 W COB LEDs
-- Temperature probe
-- Laser-cut acrylic tank with a 3D-printed frame (Fusion 360 design)
+- Temperature probe (listed on Instructables; no sensor code in this repo)
+- Laser-cut acrylic tank with a 3D-printed frame (Fusion 360 design; CAD files are not in this repo)
+- L298N motor driver and USB PD extender hub (named on the Hackster page, 19 Oct 2026)
 
 **Pin map (current firmware):**
 
@@ -125,27 +128,29 @@ The root layout is the standard Arduino App Lab app structure. Please do not mov
 | D6 | Sampling peristaltic pump (on = 255, off = 0) | `start_sample`, `stop_sample`, `pump_running` |
 | ~~D9~~ | Aerator (PWM) | Only in the 2026-08-25 firmware; **not in current firmware** |
 
-The repo does not document the driver circuit between these pins and the motors or LEDs. Photos on Instructables show a driver board, but its type is not documented.
+Do not drive the pump or LED array from the UNO Q pins directly. Use a motor driver or MOSFET stage, with a common ground and a fused supply.
+
+The Instructables photos show a driver board whose type is not named there. The later [Hackster write-up](https://www.hackster.io/bhuvanmakes/algaesense-using-ai-to-grow-and-harvest-algae-autonomously-fee1dd) (19 Oct 2026) lists an **L298N motor driver** and a **USB PD extender hub**. A pin-accurate wiring diagram is still not in this repository. Details and gaps are in [docs/hardware.md](docs/hardware.md).
 
 **Software:** Arduino App Lab app. The Python side imports `arduino.app_utils` (App, Bridge), `arduino.app_bricks.web_ui` (WebUI) and `arduino.app_peripherals.camera` (Camera). The MCU side uses `Arduino_RouterBridge` on the `arduino:zephyr` platform. There are no other dependencies. Details in [docs/software.md](docs/software.md).
 
 ## Install and run
 
-> These steps are based on the files in this repo and Arduino's public documentation. They have not been re-tested on hardware for this README. If something fails, please [open an issue](https://github.com/bhuvanbagwe/Project-AlgaeSense/issues).
+> These steps are based on the files in this repo and Arduino's public documentation. They have not been re-tested on hardware for this README revision (1 Dec 2026). If something fails, please [open an issue](https://github.com/bhuvanmakes/AlgaeSense/issues).
 
-1. **Set up the board.** Install [Arduino App Lab](https://docs.arduino.cc/software/app-lab/) and connect your Arduino UNO Q as described there.
+1. **Set up the board.** Install [Arduino App Lab](https://docs.arduino.cc/software/app-lab/) and connect your Arduino UNO Q as described there. This app does **not** run on a regular laptop with `pip install`. It needs the UNO Q's Linux side and the App Lab Python packages (`arduino.app_utils`, `arduino.app_bricks.web_ui`, `arduino.app_peripherals.camera`).
 2. **Get the code.**
 
    ```bash
-   git clone https://github.com/bhuvanbagwe/Project-AlgaeSense.git
+   git clone https://github.com/bhuvanmakes/AlgaeSense.git
    ```
 
    Bring the app folder (with `app.yaml`, `python/`, `sketch/` and `assets/` at its root) into App Lab, or copy it onto the board. App Lab's [documentation](https://docs.arduino.cc/software/app-lab/) covers both.
-3. **Wire the outputs.** Connect D5 (LEDs) and D6 (sampling pump) through suitable driver stages. Do not drive motors directly from the board's pins. Plug the USB microscope into the UNO Q.
+3. **Wire the outputs.** Connect D5 (LEDs) and D6 (sampling pump) through a driver stage such as the L298N named on Hackster. Do not drive motors or the LED array directly from the board's pins. Share a common ground. Plug the USB microscope into the UNO Q (a USB PD hub is used on the published build if the board's port needs it).
 4. **Run the app** from App Lab. The MCU prints `AlgaeSense MCU ready` on its monitor (115200 baud). The Python console prints the start banner and a `Peristaltic pump ON/OFF` line for each cycle.
 5. **Open the dashboard** at `http://<board-ip>:7000/`. Port 7000 is the WebUI brick's default port, per Arduino's [WebUI brick README](https://github.com/arduino/app-bricks-py/blob/main/src/arduino/app_bricks/web_ui/README.md).
 
-**Known setup question (unverified):** this repo's `app.yaml` does not declare any bricks. Arduino's official [camera-stream example](https://github.com/arduino/app-bricks-examples/tree/main/core-and-foundational/08-web-ui-basics/05-web-ui-camera-stream) declares `bricks: - arduino:web_ui`. If the dashboard does not load, try adding the WebUI brick in App Lab, which writes this entry to `app.yaml`. Please report the result in an issue. This README deliberately does not change `app.yaml`.
+`app.yaml` now declares `bricks: - arduino:web_ui`, following Arduino's official [camera-stream example](https://github.com/arduino/app-bricks-examples/tree/main/core-and-foundational/08-web-ui-basics/05-web-ui-camera-stream). That declaration has **not** been re-tested on hardware in this pass. If the dashboard does not load, check the brick in App Lab and [open an issue](https://github.com/bhuvanmakes/AlgaeSense/issues).
 
 **Adjusting timing:** the pump timing is set by `PUMP_ON_TIME_MS` and `PUMP_INTERVAL_SECONDS` at the top of `python/main.py`. The firmware caps any single pump run at 10 s (`MAX_PUMP_TIME`).
 
@@ -173,13 +178,15 @@ Contributions are welcome: code, documentation, biology know-how, build reports 
 ## Links and documentation
 
 - Instructables write-up (10 L prototype): <https://www.instructables.com/AlgaeSense-Grow-Algae-Automatically-As-an-Off-Grid>
-- Repository: <https://github.com/bhuvanbagwe/Project-AlgaeSense>
+- Hackster write-up: <https://www.hackster.io/bhuvanmakes/algaesense-using-ai-to-grow-and-harvest-algae-autonomously-fee1dd> (describes an OpenCV pipeline and logging that are **not** in the current code; see the table above)
+- Repository: <https://github.com/bhuvanmakes/AlgaeSense>
 - Docs: [architecture](docs/architecture.md) · [hardware](docs/hardware.md) · [software](docs/software.md) · [microscopy](docs/microscopy.md) · [experiments](docs/experiments.md) · [roadmap](docs/roadmap.md) · [references](docs/references.md)
 - 1,000 L IBC proposal: [overview](docs/ibc-1000l/overview.md) · [mechanical](docs/ibc-1000l/mechanical.md) · [electronics](docs/ibc-1000l/electronics.md) · [cultivation](docs/ibc-1000l/cultivation.md) · [harvesting](docs/ibc-1000l/harvesting.md) · [draft BOM](docs/ibc-1000l/bom.csv)
 - History: [JOURNAL.md](JOURNAL.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ## License
 
-- **Code and repository content:** GNU Lesser General Public License v2.1. See [LICENSE](LICENSE).
+- **Code and repository content:** [MIT License](LICENSE). (The original `bhuvanbagwe` repository was published under LGPL-2.1; this canonical copy was relicensed to MIT on 1 Dec 2026.)
 - **Instructables article:** published separately on Instructables under **CC BY-NC-SA 4.0**. That license covers the article text and images on Instructables, not this repository.
-- A separate license for documentation, CAD and hardware files has not been decided yet.
+- **Hackster article:** published separately on Hackster; its text and images are not covered by this repository's MIT license.
+- CAD and hardware files are not in the repo yet. When they are added, they will be covered by the MIT license unless a file says otherwise.
